@@ -311,6 +311,17 @@ button.zbreed{background:var(--panel);border-color:var(--acc);font-weight:800}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pgr:#173b30;--pgl:rgba(200,240,210,.09);--ppa:#8f7d55;--ppe:#5f5236;--phb:#285c3e;--phe:#5a9a66;--pbg:#0f2a23}}
 :root[data-theme="dark"]{--pgr:#173b30;--pgl:rgba(200,240,210,.09);--ppa:#8f7d55;--ppe:#5f5236;--phb:#285c3e;--phe:#5a9a66;--pbg:#0f2a23}
 body.pmode .zeditrow,body.pmode #zquick,body.pmode #zsum{display:none!important}
+body.tmode .zeditrow,body.tmode #zquick,body.tmode #zsum{display:none!important}
+.tz-pre{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.tz-pre button{grid-template-columns:auto 1fr;padding:6px 10px}.tz-pre span{grid-row:auto;font-size:20px}.tz-pre b{font-size:13px}
+.tz-pre button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.tz-chips{margin:6px 0}.tz-chips .chip{padding:3px 10px;font-size:12.5px}.tz-chips small{opacity:.7;font-weight:700}
+#tout{min-width:0}
+.tz-gl{display:grid;gap:8px;margin-bottom:6px}.tz-g{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.tz-gh{display:flex;align-items:center;gap:10px}.tz-gi{font-size:24px;flex:none}.tz-gs{margin-top:4px}
+.tz-r{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px dashed var(--line)}.tz-r:last-of-type{border-bottom:0}.tz-r .ico{font-size:20px}
+.tz-r button{padding:3px 10px;font-size:12px;flex:none}.tz-r .tz-x{padding:3px 8px}
+.tz-tags{display:flex;flex-wrap:wrap;gap:3px 8px;font-size:12px;color:var(--mut);margin-top:1px}.tz-tags .tz-m{color:var(--ink);font-weight:800}
+@media(max-width:560px){.modes>button{font-size:13px;padding:10px 4px}}
 #paths .seg{margin-top:4px}
 .pmapw{overflow:auto;max-height:76vh;border:1px solid var(--line);border-radius:14px;background:var(--pbg);-webkit-overflow-scrolling:touch}
 .pmapw svg{display:block;max-width:none;border:0;border-radius:0;box-shadow:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
@@ -391,7 +402,7 @@ body.pmode .zeditrow,body.pmode #zquick,body.pmode #zsum{display:none!important}
 <svg width="46" height="46" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#a6d93a"/><path d="M10 27 C10 15 19 9 29 10 C29 20 22 28 10 27Z" fill="#10281c"/><path d="M12 26 L23 15" stroke="#a6d93a" stroke-width="1.8" stroke-linecap="round"/></svg>
 <div><div class="kick">Planet Zoo 2 · Fan Tool</div><h1>Enclosure Planner</h1><div class="hs">137 species · verified habitat needs · cohabitation · thriving requirements · layout · rides</div></div></div>
 </header>
-<nav class="modes" id="modes" aria-label="Planner mode"><button type="button" data-mode="zoo">🏡 Zoo enclosure<small>Habitats, cohabitation, layout</small></button><button type="button" data-mode="res">🌍 Wildlife reserve<small>Release groups, ecosystems, roles</small></button><button type="button" data-mode="paths">🛤️ Guest paths<small>Zoo map, crowd checks</small></button></nav>
+<nav class="modes" id="modes" aria-label="Planner mode"><button type="button" data-mode="zoo">🏡 Zoo enclosure<small>Habitats, cohabitation, layout</small></button><button type="button" data-mode="res">🌍 Wildlife reserve<small>Release groups, ecosystems, roles</small></button><button type="button" data-mode="paths">🛤️ Guest paths<small>Zoo map, crowd checks</small></button><button type="button" data-mode="thm">🎨 Themed zoo<small>Biome or region, all enclosures</small></button></nav>
 <nav class="snav" id="snav" aria-label="Jump to a section"><div class="snav-in" id="snavin"></div></nav>
 <div class="zwrap"><section class="card zbar" id="zbar" aria-label="Saved plans">
 <h2 class="zhead"><button type="button" id="ztog" class="ztog" aria-expanded="false" aria-controls="zbody"><span class="zcar" aria-hidden="true">▸</span> 🏛️ My zoo plans</button><span class="note zsum" id="zsum"></span><button type="button" id="zquick" class="zprimary zquick">Save</button></h2>
@@ -433,7 +444,7 @@ body.pmode .zeditrow,body.pmode #zquick,body.pmode #zsum{display:none!important}
 </div>
 <div class="card">
 <h2>ℹ️ About this data</h2>
-<div class="note">Re-checked on 23 Oct 2026, after updates 1.0.4 to 1.0.7, for all 136 species (v24 audit):<br>• <b>Needs</b> (areas, temperatures, groups, barriers, salinity, shelter, humidity): Frontier’s official Zoopedia data, cross-checked against the in-game values on the Planet Zoo 2 wiki. Both agree for every species.<br>• <b>Cohabitation</b>: Frontier’s neutral lists plus the in-game thriving social groups, confirmed against the in-game Zoopedia.<br>• <b>Terrain</b> (v17): each species’ terrain ranges from Frontier’s official Zoopedia data, read 22 Oct 2026; Thriving terrains come from the research levels.<br>• <b>Thriving requirements</b>: the in-game research levels from the wiki’s species pages. Shoals and exhibit animals have none; their research only raises fertility.<br>• <b>Shoals</b>: Frontier counts a shoal species’ population in shoals (1–5, 1–4 or 1–3 per habitat) and its extra space “per additional animal”, so the planner adds the extra space per extra shoal. Javanese Cownose Rays are individuals (5–40), not a shoal.<br>• <b>Still unconfirmed</b>: Frontier’s web Zoopedia is dated 5 Oct 2026, before update 1.0.4 changed some cohabitation lists without naming them, and no other source lists neutral pairs. Minimum ecosystem sizes in reserves are unpublished, so reserve zone sizes are relative only.<br>• <b>Rides through habitats</b> (v25): the five transport rides are from the wiki; a ride track enters and leaves through guest gates (one each way, checked in-game 25 Oct 2026); animals not crossing a ground track comes from Planet Zoo 2 players (Steam, Oct 2026). The game publishes no ride-stress flag, so “edge or overhead only” is based on Frontier’s plant-cover needs plus real-world behaviour. <br>• <b>Cheetah</b> (v39, added in free update 1.0.13, 2 Dec 2026): needs, terrain, barrier, groups, research and release groups from the in-game values on wikily.gg, cross-checked with planetzoo2db (Frontier’s Zoopedia export of 24 Nov). Frontier’s own Cheetah page could not be read. Its one neutral partner, the Black Rhinoceros, comes from planetzoo2db only. Update 1.0.13 also replaced the Gemsbok’s feeder Thriving requirement; the new one isn’t published yet. If anything in-game differs, use <button type="button" class="rep" data-rep="">⚑ Report wrong data</button> or add an override.</div>
+<div class="note">Re-checked on 23 Oct 2026, after updates 1.0.4 to 1.0.7, for all 136 species (v24 audit):<br>• <b>Needs</b> (areas, temperatures, groups, barriers, salinity, shelter, humidity): Frontier’s official Zoopedia data, cross-checked against the in-game values on the Planet Zoo 2 wiki. Both agree for every species.<br>• <b>Cohabitation</b>: Frontier’s neutral lists plus the in-game thriving social groups, confirmed against the in-game Zoopedia.<br>• <b>Terrain</b> (v17): each species’ terrain ranges from Frontier’s official Zoopedia data, read 22 Oct 2026; Thriving terrains come from the research levels.<br>• <b>Thriving requirements</b>: the in-game research levels from the wiki’s species pages. Shoals and exhibit animals have none; their research only raises fertility.<br>• <b>Shoals</b>: Frontier counts a shoal species’ population in shoals (1–5, 1–4 or 1–3 per habitat) and its extra space “per additional animal”, so the planner adds the extra space per extra shoal. Javanese Cownose Rays are individuals (5–40), not a shoal.<br>• <b>Still unconfirmed</b>: Frontier’s web Zoopedia is dated 5 Oct 2026, before update 1.0.4 changed some cohabitation lists without naming them, and no other source lists neutral pairs. Minimum ecosystem sizes in reserves are unpublished, so reserve zone sizes are relative only.<br>• <b>Rides through habitats</b> (v25): the five transport rides are from the wiki; a ride track enters and leaves through guest gates (one each way, checked in-game 25 Oct 2026); animals not crossing a ground track comes from Planet Zoo 2 players (Steam, Oct 2026). The game publishes no ride-stress flag, so “edge or overhead only” is based on Frontier’s plant-cover needs plus real-world behaviour. <br>• <b>Cheetah</b> (v39, added in free update 1.0.13, 2 Dec 2026): needs, terrain, barrier, groups, research and release groups from the in-game values on wikily.gg, cross-checked with planetzoo2db (Frontier’s Zoopedia export of 24 Nov). Frontier’s own Cheetah page could not be read. Its one neutral partner, the Black Rhinoceros, comes from planetzoo2db only. Update 1.0.13 also replaced the Gemsbok’s feeder Thriving requirement; the new one isn’t published yet.<br>• <b>Themed zoo</b> (v40): each species’ biomes and native regions are Frontier’s own Zoopedia tags for all 137 species, read 5 Dec 2026. Enclosure suggestions reuse the proven-mix check above. If anything in-game differs, use <button type="button" class="rep" data-rep="">⚑ Report wrong data</button> or add an override.</div>
 </div>
 </section>
 </main>
@@ -506,6 +517,28 @@ body.pmode .zeditrow,body.pmode #zquick,body.pmode #zsum{display:none!important}
 • <b>Not known yet</b>: how the game measures crowding, whether there is a crowding thought or heatmap in PZ2, the largest path width, whether wider paths make guests walk faster, and whether PZ1’s no-entry path barriers work the same way. If you check one in game, tell me and I’ll update the rules.</div></details>
 </div>
 </section>
+</main>
+<main id="thm" hidden>
+<section class="side">
+<div class="card" id="tpick">
+<h2>🎨 Zoo theme</h2>
+<div class="note">Pick a theme to plan every habitat, aviary, aquarium and exhibit for it. Uses each species’ biomes and native regions from Frontier’s Zoopedia.</div>
+<div class="zlab" style="margin:12px 0 6px">Ready-made themes</div>
+<div class="exs tz-pre" id="tpre"></div>
+<div class="zlab" style="margin:14px 0 0">Biomes <span class="note">(any of)</span></div>
+<div class="chips tz-chips" id="tbio"></div>
+<div class="zlab" style="margin:8px 0 0">Regions <span class="note">(any of)</span></div>
+<div class="note">Sea fish are tagged with oceans, not continents: add an ocean to bring in aquariums.</div>
+<div class="chips tz-chips" id="treg"></div>
+<div class="zlab" style="margin:8px 0 0">Include</div>
+<div class="chips tz-chips" id="tty"></div>
+<label class="dlxck"><input type="checkbox" id="tcore"> Only species that live nowhere else <span class="note">(every biome and region in your theme)</span></label>
+<label class="dlxck"><input type="checkbox" id="tmixon"> Mix species where it’s safe</label>
+<label class="dlxck"><input type="checkbox" id="tdlx" data-dlx="1"> Hide Deluxe Upgrade Pack animals</label>
+<div class="chips"><button type="button" class="reset" id="tclear">↺ Clear theme</button></div>
+</div>
+</section>
+<section id="tout"></section>
 </main>
 
 <script>
@@ -2568,11 +2601,11 @@ R$("res").addEventListener("change",ev=>{const t=ev.target;
 R$("rq").addEventListener("input",ev=>{RS.q=ev.target.value.toLowerCase();rLeft()});
 // mode switch
 (function(){const nav=R$("modes"),h1=document.querySelector(".hero h1"),hs=document.querySelector(".hero .hs");
- function set(m){R$("zoo").hidden=m!=="zoo";R$("res").hidden=m!=="res";R$("paths").hidden=m!=="paths";document.body.classList.toggle("pmode",m==="paths");nav.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.mode===m);b.setAttribute("aria-pressed",b.dataset.mode===m)});
-  h1.textContent=m==="res"?"Reserve Release Planner":m==="paths"?"Guest Path Planner":"Enclosure Planner";hs.textContent=m==="res"?"6 reserves · 58 releasable species · 32 ecosystems · release order · ecosystem layouts · research network":m==="paths"?"Zoo map to scale · path widths · crowd checks from player reports":"137 species · verified habitat needs · cohabitation · thriving requirements · layout · rides";
-  try{localStorage.setItem("pz2mode",m)}catch(e){}if(m==="res")rAll();else if(m==="paths"){try{window.pRender&&pRender()}catch(e){}}else{try{renderList()}catch(e){}}}
+ function set(m){R$("zoo").hidden=m!=="zoo";R$("res").hidden=m!=="res";R$("paths").hidden=m!=="paths";R$("thm").hidden=m!=="thm";document.body.classList.toggle("pmode",m==="paths");document.body.classList.toggle("tmode",m==="thm");nav.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.mode===m);b.setAttribute("aria-pressed",b.dataset.mode===m)});
+  h1.textContent=m==="res"?"Reserve Release Planner":m==="paths"?"Guest Path Planner":m==="thm"?"Themed Zoo Planner":"Enclosure Planner";hs.textContent=m==="thm"?"Biomes and regions from Frontier’s Zoopedia · every enclosure for one theme · safe mixes · zoo climate":m==="res"?"6 reserves · 58 releasable species · 32 ecosystems · release order · ecosystem layouts · research network":m==="paths"?"Zoo map to scale · path widths · crowd checks from player reports":"137 species · verified habitat needs · cohabitation · thriving requirements · layout · rides";
+  try{localStorage.setItem("pz2mode",m)}catch(e){}if(m==="res")rAll();else if(m==="paths"){try{window.pRender&&pRender()}catch(e){}}else if(m==="thm"){try{window.tOut&&tOut()}catch(e){}}else{try{renderList()}catch(e){}}}
  nav.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)set(b.dataset.mode)});
- let m="zoo";try{m=localStorage.getItem("pz2mode")||"zoo"}catch(e){}set(m==="res"||m==="paths"?m:"zoo")})();
+ let m="zoo";try{m=localStorage.getItem("pz2mode")||"zoo"}catch(e){}set(m==="res"||m==="paths"||m==="thm"?m:"zoo")})();
 function R$(id){return document.getElementById(id)}
 </script>
 <script>
@@ -3048,18 +3081,253 @@ b.onclick=function(){var n=cur()==="dark"?"light":"dark";r.setAttribute("data-th
 // v18: on phones, show a button that jumps back to the species picker once it scrolls out of view
 (function(){const fab=document.getElementById("sfab"),t=document.getElementById("sfabt"),vis={};
 function act(){return document.getElementById("zoo").hidden?"rpick":"zpick"}
-function upd(){if(!document.getElementById("paths").hidden){fab.classList.remove("on");return}const id=act(),gone=vis[id]===false;let n=0;try{n=Object.keys(id==="zpick"?sel:RS.plan).length}catch(e){}
+function upd(){if(!document.getElementById("paths").hidden||!document.getElementById("thm").hidden){fab.classList.remove("on");return}const id=act(),gone=vis[id]===false;let n=0;try{n=Object.keys(id==="zpick"?sel:RS.plan).length}catch(e){}
  t.textContent=(id==="zpick"?"Species":"Candidates")+(n?" · "+n:"");fab.classList.toggle("on",gone)}
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{vis[e.target.id]=e.isIntersecting});upd()});["zpick","rpick"].forEach(id=>io.observe(document.getElementById(id)))}
 document.getElementById("modes").addEventListener("click",()=>setTimeout(upd,0));
 fab.onclick=()=>{const c=document.getElementById(act());c.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})}})();
 </script>
 <script>
+// ===== v40: Themed zoo planner =====
+// Biomes and native regions are Frontier's own Zoopedia tags for each species (planetzoogame.com/2/zoopedia, all 137 species, read 5 Dec 2026).
+// Name|biomes|regions. Biome letters: see TB. These are the game's tags, not the planner's own layout-art biome (RAWD column 3).
+const ZBIO=`Aardvark|G|af
+African Leopard|TG|af
+African Penguin|OG|af
+African Savannah Elephant|DGW|af
+African Tigerfish|L|af
+African Wild Dog|G|af
+Amazonian Giant Centipede|T|sa
+American Bullfrog|LW|na
+Asian Elephant|TGW|as
+Asian Small-Clawed Otter|ELVTW|as
+Axolotl|L|na
+Bactrian Camel|DGM|as
+Binturong|T|as
+Black Rhinoceros|DG|af
+Black Wildebeest|G|af
+Blackspotted Puffer|R|io,po
+Blacktip Reef Shark|EVR|io,po
+Blue Wildebeest|G|af
+Blue and Gold Fusilier|R|io,po
+Bluespine Unicornfish|R|io,po
+Blunthead Cichlid|L|af
+Boa Constrictor|TG|na,sa
+Boeseman’s Rainbowfish|L|au
+Brown Trout|L|eu
+Cape Buffalo|GW|af
+Cheetah|DG|af,as
+Cloudless Sulphur|GAM|na,sa
+Clown Anemonefish|R|io,po
+Clown Loach|L|as
+Clown Triggerfish|R|io,po
+Common Bluetongue|TGM|au
+Common Hippopotamus|LGW|af
+Common Ostrich|G|af
+Common Rudd|L|as,eu
+Common Warthog|G|af
+Danube Crested Newt|LW|eu
+Desert Horned Viper|D|af,as
+Diamondback Terrapin|EVW|na
+Dolphinfish|O|ao,io,po
+Eastern Brown Snake|DGM|au
+Eurasian Beaver|LAM|as,eu
+Eurasian Bittern|MW|af,as,eu
+Eurasian Brown Bear|AMU|as,eu
+Eurasian Lynx|AMU|as,eu
+European Bison|AM|eu
+European Peacock|GM|as,eu
+Fire Salamander|MW|eu
+Galápagos Giant Tortoise|T|sa
+Gemsbok|DG|af
+Gharial|LTW|as
+Giant Forest Scorpion|T|as
+Giant Gourami|L|as
+Giant Grouper|EVR|io,po
+Giant Malaysian Leaf Insect|T|as
+Giant Panda|M|as
+Giant Slippery Frog|L|af
+Giant Tiger Land Snail|TG|af
+Gila Monster|D|na
+Golden Eagle|DGAMU|af,as,eu,na
+Golden Lion Tamarin|T|sa
+Golden Poison Frog|T|sa
+Golden Trevally|ER|io,po
+Goliath Beetle|TG|af
+Goodfellow’s Tree-Kangaroo|T|au
+Great Hammerhead|OR|ao,io,po
+Great Hornbill|T|as
+Greater Flamingo|EMW|af,as,eu
+Grey Wolf|DTGAMU|as,eu,na
+Grizzly Bear|AMUW|na
+Hawksbill Turtle|EVOR|af,as,ao,au,eu,io,na,po,sa
+Humphead Wrasse|OR|io,po
+Indian Ocean Oriental Sweetlips|ER|io,po
+Indo-Pacific Leopard Shark|EVOR|io,po
+Indo-Pacific Sergeant|OR|io,po
+Javan Green Magpie|T|as
+Javanese Cownose Ray|EOR|io,po
+Koi|L|as,eu
+Komodo Dragon|VTW|as
+Lehmann’s Poison Frog|T|sa
+Lion|G|af
+Long-Eared Owl|GAMW|af,as,eu,na
+Long-Tailed Parakeet|T|as
+Longfin Batfish|R|io,po
+Malayan Tapir|TW|as
+Masai Giraffe|G|af
+Meerkat|DG|af
+Menelaus Blue Morpho|TG|sa
+Mexican Redknee|DTM|na
+Monarch|TGM|as,au,na,sa
+Moon Jelly|EO|xo,ao,io,po,so
+Mountain Hare|AMU|ar,as,eu
+Nile Monitor|GW|af
+North Sulawesi Babirusa|T|as
+Nyala|G|af
+Ocean Sunfish|O|io,po
+Ocellated Eagle Ray|EOR|io,po
+Old World Swallowtail|GAMU|as,eu,na
+Pacific Bluefin Tuna|O|po
+Pacific Sardine|O|io,po
+Palette Surgeonfish|R|io,po
+Plains Zebra|G|af
+Przewalski’s Horse|DG|as
+Red Deer|M|af,as,eu
+Red Lionfish|ER|io,po
+Red Panda|AM|as
+Red-Eyed Tree Frog|T|na,sa
+Reticulated Giraffe|G|af
+Ring-Tailed Lemur|T|af
+Sable Antelope|G|af
+Sacred Scarab Beetle|D|af,as,eu
+Sailfin Snapper|R|as,au
+Saltwater Crocodile|EVT|as,au
+Sand Tiger Shark|R|ao,io,po
+Schooling Bannerfish|R|io,po
+Secretarybird|G|af
+Shoebill|W|af
+Siamang|T|as
+Snow Leopard|AU|as
+Spotted Hyena|DG|af
+Springbok|DG|af
+Sri Lankan Rose|T|as
+Sumatran Orangutan|T|as
+Sumatran Tiger|TW|as
+Sun Bear|TW|as
+Sunda Pangolin|T|as
+Thomson’s Gazelle|G|af
+Threespot Damselfish|VR|io,po
+Toco Toucan|TGW|sa
+West Indian Manatee|ELVOW|na,sa
+Western Chimpanzee|T|af
+Western Diamondback Rattlesnake|DGM|na
+Western Lowland Gorilla|TW|af
+White-Backed Vulture|DG|af
+White-Tailed Sea-Eagle|AMUW|as,eu
+Wild Boar|TGMW|af,as,eu
+Yellow Anaconda|GW|sa
+Yellow Tang|R|po`;
+const TB={G:["Grassland","🌾"],T:["Tropical","🌴"],M:["Temperate","🍂"],W:["Wetlands","🪷"],D:["Desert","🏜️"],A:["Taiga","🌲"],U:["Tundra","❄️"],L:["Lakes and Rivers","🏞️"],E:["Estuarine","🦀"],V:["Mangrove","🌿"],R:["Reef","🪸"],O:["Open Sea","🌊"]};
+const TCN={af:"Africa",as:"Asia",eu:"Europe",na:"North America",sa:"South America",au:"Australasia",ar:"Arctic",ao:"Atlantic Ocean",io:"Indian Ocean",po:"Pacific Ocean",xo:"Arctic Ocean",so:"Southern Ocean"};
+const TLAND=["af","as","eu","na","sa","au","ar"],TSEA=["ao","io","po","xo","so"];
+const ZB={};ZBIO.split("\n").forEach(l=>{const[n,b,c]=l.split("|");ZB[n]={b:b.split(""),c:c.split(",")}});
+const TPRE=[["🌴","Tropical",["T"],[]],["🌎","South America",[],["sa"]],["🦁","African savannah",["G"],["af"]],["🐅","Asian rainforest",["T"],["as"]],["🌍","Africa",[],["af"]],["🌏","Asia",[],["as"]],["🏰","Europe",[],["eu"]],["🦅","North America",[],["na"]],["🦘","Australasia",[],["au"]],["❄️","Cold north",["A","U"],[]],["🏜️","Desert",["D"],[]],["🪷","Wetlands & rivers",["W","L"],[]],["🪸","Coral reef",["R"],[]],["🌊","Ocean",["O"],[]]];
+const TTY={H:"Habitats",A:"Aviaries",Q:"Aquariums",X:"Exhibits"};
+let TS={b:["T"],c:[],core:0,ty:"HAQX",mix:1,x:[],msg:""};
+try{const s=JSON.parse(localStorage.getItem("pz2thm")||"null");if(s&&Array.isArray(s.b))TS=Object.assign(TS,s,{msg:""})}catch(e){}
+const tSave=()=>{try{const o=Object.assign({},TS);delete o.msg;localStorage.setItem("pz2thm",JSON.stringify(o))}catch(e){}};
+const tSame=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+function tName(){const p=TPRE.find(p=>tSame(p[2],TS.b)&&tSame(p[3],TS.c));if(p)return p[1];
+ const parts=[TS.b.map(k=>TB[k][0]).join(" & "),TS.c.map(k=>TCN[k]).join(" & ")].filter(Boolean);return parts.join(" · ")||"Themed"}
+function tFits(n,core){const z=ZB[n];if(!z||(!TS.b.length&&!TS.c.length))return false;
+ if(TS.b.length&&!(core?z.b.every(k=>TS.b.includes(k)):z.b.some(k=>TS.b.includes(k))))return false;
+ if(TS.c.length&&!(core?z.c.every(k=>TS.c.includes(k)):z.c.some(k=>TS.c.includes(k))))return false;return true}
+const tSpecies=()=>DB.filter(a=>tFits(a.n,TS.core)&&owned(a.n)&&TS.ty.includes(a.t));
+const tArea=a=>Math.max(a.L[0],0)+Math.max(a.W[0],0)+Math.max(a.D[0],0);
+// Groups species into shared enclosures: proven mixes first, then each species (largest first) joins the enclosure where
+// comboCheck() passes (Frontier neutral lists / social groups only, shared temperature, humidity, plant cover, terrain, salinity).
+function tGroup(A,max){const left=new Set(A.map(a=>a.n)),G=[];
+ if(TS.mix){MIXES.filter(m=>m[3].every(n=>left.has(n))&&mixOk(m)).sort((x,y)=>y[3].length-x[3].length).forEach(m=>{if(m[3].every(n=>left.has(n))){G.push({ic:m[0],mx:m[1],ns:m[3].slice()});m[3].forEach(n=>left.delete(n))}})}
+ A.filter(a=>left.has(a.n)).sort((x,y)=>tArea(y)-tArea(x)||(x.n<y.n?-1:1)).forEach(a=>{let best=null,bs=-1e9;
+  if(TS.mix)G.forEach(g=>{if(g.ns.length>=max)return;const c=comboCheck(g.ns.concat(a.n).map(by));if(!c)return;const s=c.th*10-c.wn*2-g.ns.length;if(s>bs){bs=s;best=g}});
+  if(best)best.ns.push(a.n);else G.push({ns:[a.n]})});
+ return G}
+function tPlan(){const A=tSpecies().filter(a=>!TS.x.includes(a.n)),land=A.filter(a=>a.t==="H"||a.t==="A"),tank=A.filter(a=>a.t==="Q"),exh=A.filter(a=>a.t==="X");
+ const G=[...tGroup(land,4),...tGroup(tank,6)];
+ const bf=exh.filter(a=>BFLY.has(a.n));if(bf.length>1)G.push({ic:"🦋",mx:"Butterfly walkthrough",ns:bf.map(a=>a.n)});
+ exh.filter(a=>!(bf.length>1&&BFLY.has(a.n))).forEach(a=>G.push({ns:[a.n]}));
+ G.forEach(g=>{g.sel={};g.ns.forEach(n=>{const a=by(n);if(a)g.sel[n]=firstN(a)});g.s=encSum({mode:"zoo",shv:2,sel:g.sel});const c=g.ns.length>1&&!g.ns.every(n=>BFLY.has(n))?comboCheck(g.ns.map(by)):null;g.th=c?c.th:0;g.kind=g.mx==="Butterfly walkthrough"?"Walkthrough exhibit":autoName({mode:"zoo",sel:g.sel}).split(":")[0];
+  const m=g.mx&&MIXES.find(x=>x[1]===g.mx);g.name=!g.mx?autoName({mode:"zoo",sel:g.sel}):m&&g.ns.length>m[3].length?g.mx+" +"+(g.ns.length-m[3].length):g.mx});
+ return{A,G}}
+// The zoo's outdoor climate: the temperature band that suits the most habitat and aviary species
+function tClimate(A){const L=A.filter(a=>(a.t==="H"||a.t==="A")&&a.t0!==null);if(!L.length)return null;let best=0;const cnt={};
+ for(let t=-20;t<=50;t++){cnt[t]=L.filter(a=>a.t0<=t&&t<=a.t1).length;if(cnt[t]>best)best=cnt[t]}
+ const ts=Object.keys(cnt).map(Number).filter(t=>cnt[t]===best),lo=Math.min(...ts),hi=Math.max(...ts);
+ // keep the first contiguous run
+ let h2=lo;while(cnt[h2+1]===best)h2++;
+ const ok=L.filter(a=>a.t0<=lo&&h2<=a.t1),out=L.filter(a=>!ok.includes(a));
+ return{lo,hi:h2,n:L.length,ok,out,full:L.length===ok.length}}
+const tChip=(on,attr,label,title)=>`<button type="button" class="chip${on?" on":""}" ${attr} aria-pressed="${on}"${title?` title="${esc(title)}"`:""}>${label}</button>`;
+function tLeft(){const all=DB.filter(a=>ZB[a.n]&&owned(a.n));
+ const nB=k=>all.filter(a=>ZB[a.n].b.includes(k)).length,nC=k=>all.filter(a=>ZB[a.n].c.includes(k)).length;
+ $("tpre").innerHTML=TPRE.map((p,i)=>`<button type="button" data-tpre="${i}" class="${tSame(p[2],TS.b)&&tSame(p[3],TS.c)?"on":""}"><span aria-hidden="true">${p[0]}</span><b>${p[1]}</b></button>`).join("");
+ $("tbio").innerHTML=Object.keys(TB).map(k=>tChip(TS.b.includes(k),`data-tb="${k}"`,`${TB[k][1]} ${TB[k][0]} <small>${nB(k)}</small>`)).join("");
+ $("treg").innerHTML=TLAND.concat(TSEA).map(k=>tChip(TS.c.includes(k),`data-tc="${k}"`,`${TCN[k]} <small>${nC(k)}</small>`)).join("");
+ $("tty").innerHTML=Object.keys(TTY).map(k=>tChip(TS.ty.includes(k),`data-tty="${k}"`,`${IC[k]} ${TTY[k]}`)).join("");
+ $("tcore").checked=!!TS.core;$("tmixon").checked=!!TS.mix}
+function tOut(){tLeft();const box=$("tout");
+ if(!TS.b.length&&!TS.c.length){box.innerHTML=`<div class="card"><h2>🎨 Pick a theme</h2><div class="note">Choose a ready-made theme, or tick any biomes and regions on the left. A species joins the theme when the game lists it in one of your biomes <b>and</b> one of your regions.</div></div>`;return}
+ const{A,G}=tPlan(),nm=tName(),cl=tClimate(A),excl=TS.x.filter(n=>tFits(n,TS.core)&&by(n)&&owned(n)&&TS.ty.includes(by(n).t));
+ const tot=G.reduce((x,g)=>x+(g.s.area||0),0),byT=k=>G.filter(g=>g.ns.every(n=>by(n).t==="Q")?k==="Q":g.ns.every(n=>by(n).t==="X")?k==="X":g.ns.some(n=>by(n).F&&by(n).F[0]>0)?k==="A":k==="H").length;
+ const crit=[TS.b.length?TS.b.map(k=>TB[k][0]).join(" or "):"",TS.c.length?TS.c.map(k=>TCN[k]).join(" or "):""].filter(Boolean).join(", from ");
+ let h=`<div class="card"><h2>🗺️ ${esc(nm)} zoo <span class="note">${A.length} species</span></h2>`;
+ if(!A.length){h+=`<div class="note">No species match. Try another biome or region${TS.core?", or untick “Only species that live nowhere else”":""}.</div></div>`;box.innerHTML=h;return}
+ h+=`<div class="note" style="margin-bottom:10px">Species the game lists as living in ${esc(crit)}${TS.core?" and nowhere else":""}. Biomes and regions are Frontier’s own Zoopedia tags.</div>
+ <div class="grid g3"><div class="stat"><b>${G.length}</b><span>enclosures</span></div><div class="stat"><b>${A.length}</b><span>species</span></div><div class="stat"><b>${tot.toLocaleString()} m²</b><span>animal space (comfortable)</span></div></div>
+ <div class="chips" style="margin-top:12px">${["H","A","Q","X"].map(k=>byT(k)?`<span class="rc">${IC[k]} ${byT(k)} ${byT(k)>1?TTY[k].toLowerCase():TN[k].toLowerCase()}</span>`:"").join("")}</div>`;
+ if(cl)h+=`<div class="item"><b>🌡️ Zoo climate</b><div class="note">${cl.full?`All ${cl.n} habitat and aviary species are comfortable between <b>${cl.lo}°C and ${cl.hi}°C</b>, so pick a zoo map whose weather stays in that range.`:`${cl.ok.length} of ${cl.n} habitat and aviary species are comfortable between <b>${cl.lo}°C and ${cl.hi}°C</b>. Pick a map whose weather stays near that range, and give these the heaters or coolers they need: ${cl.out.map(a=>`${ico(a)} ${esc(a.n)} (${a.t0}–${a.t1}°C)`).join(", ")}.`}</div></div>`;
+ h+=`<div class="chips"><button type="button" id="tsave" class="zprimary">🏛️ Save as a new zoo</button><button type="button" id="tadd">＋ Add all to current zoo</button></div>${TS.msg?`<div class="note" role="status">${esc(TS.msg)}</div>`:""}</div>`;
+ // enclosures
+ const kinds=[["H","Habitats & aviaries",g=>!g.ns.every(n=>by(n).t==="Q")&&!g.ns.every(n=>by(n).t==="X")],["Q","Aquariums",g=>g.ns.every(n=>by(n).t==="Q")],["X","Exhibits",g=>g.ns.every(n=>by(n).t==="X")]];
+ h+=`<div class="card"><h2>🧩 Suggested enclosures <span class="note">${G.length}</span></h2><div class="note" style="margin-bottom:8px">${TS.mix?"Species share an enclosure only when every pair is on Frontier’s cohabitation lists or shares an in-game social group, and they share a temperature, humidity, plant cover and terrain range (tanks also a salinity). Proven mixes come first; up to 4 species per habitat and 6 per tank.":"One species per enclosure. Tick “Mix species where it’s safe” to share enclosures."} Open one to see its full plan, layout and barriers.</div>`;
+ kinds.forEach(([k,t,f])=>{const L=G.map((g,i)=>[g,i]).filter(([g])=>f(g));if(!L.length)return;
+  h+=`<div class="mixh">${t}</div><div class="tz-gl">${L.map(([g,i])=>`<div class="tz-g"><div class="tz-gh"><span class="tz-gi" aria-hidden="true">${g.ic||g.s.icon}</span><div style="min-width:0;flex:1"><b>${esc(g.name)}</b><div class="note">${esc(g.kind)} · ${g.s.area?g.s.area.toLocaleString()+" m²":"–"} · ${g.s.temp}${g.th?` · ${g.th} Thriving link${g.th>1?"s":""}`:""}${g.mx&&g.mx!=="Butterfly walkthrough"?" · proven mix":""}</div></div><button type="button" data-topen="${i}">Open plan</button></div><div class="tz-gs">${g.ns.map(n=>`<span class="rc">${ri(n)} ${esc(n)} <span class="note">${esc(g.s.labels&&g.s.labels[n]||"")}</span></span>`).join("")}</div>${g.s.warn?`<div class="note" style="color:var(--bad)">⚠ ${esc(g.s.warn)}</div>`:""}</div>`).join("")}</div>`});
+ h+=`</div>`;
+ // roster
+ h+=`<div class="card"><h2>📋 Theme species <span class="note">${A.length}</span></h2><div class="note" style="margin-bottom:6px">Bold tags match your theme. Press ✕ to leave a species out of the suggestions.</div>`;
+ ["H","A","Q","X"].forEach(k=>{const L=A.filter(a=>a.t===k).sort((x,y)=>x.n<y.n?-1:1);if(!L.length)return;
+  h+=`<div class="mixh">${IC[k]} ${TTY[k]} · ${L.length}</div>${L.map(a=>{const z=ZB[a.n];return `<div class="tz-r"><span class="ico" aria-hidden="true">${ico(a)}</span><div style="min-width:0;flex:1"><b>${esc(a.n)}</b>${xd(a).dlx?' <span class="note">Deluxe</span>':""}<div class="tz-tags">${z.b.map(b=>`<span class="${TS.b.includes(b)?"tz-m":""}">${TB[b][1]} ${TB[b][0]}</span>`).join("")}${z.c.map(c=>`<span class="${TS.c.includes(c)?"tz-m":""}">${TCN[c]}</span>`).join("")}${a.t0!==null?`<span>🌡️ ${a.t0}–${a.t1}°C</span>`:""}</div></div><button type="button" data-tsp="${esc(a.n)}" title="Plan ${esc(a.n)} on its own">Plan</button><button type="button" class="tz-x" data-tx="${esc(a.n)}" aria-label="Leave ${esc(a.n)} out">✕</button></div>`}).join("")}`});
+ if(excl.length)h+=`<div class="mixh">Left out · ${excl.length}</div><div class="chips">${excl.map(n=>`<button type="button" class="chip" data-tx="${esc(n)}" title="Put back in the theme">↺ ${ri(n)} ${esc(n)}</button>`).join("")}</div>`;
+ h+=`</div>`;box.innerHTML=h;try{applyUnits&&applyUnits()}catch(e){}}
+function tOpen(ns,name){sel={};ns.forEach(n=>{const a=by(n);if(a)sel[n]=firstN(a)});[LSTY,TTH,RIDE].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));query="";filt="All";$("q").value="";HOP=null;
+ ZS.enc=null;ZS.snap=null;document.querySelector('[data-mode="zoo"]').click();renderList();analyze();$("zname").value=name;zRender();scrollTo({top:0,behavior:"auto"})}
+function tStore(asNew){const{G}=tPlan();if(!G.length)return;const nm=tName(),now=Date.now();let id,d;
+ if(asNew||!zoo()){id=zid("zoo");d={kind:"zoo",name:nm+" zoo",created:now,updated:now,enclosures:[]}}else{id=ZS.cur;d=JSON.parse(JSON.stringify(zoo()));d.enclosures=d.enclosures||[];d.updated=now}
+ G.forEach(g=>d.enclosures.push({id:zid("enc"),name:g.name,created:now,updated:now,mode:"zoo",shv:2,sel:Object.assign({},g.sel),lsty:{},tth:{},ride:{}}));
+ ZS.cur=id;zCurSave();ZS.enc=null;ZS.snap=null;zPut(id,d);zRender();
+ TS.msg=`Saved ${G.length} enclosure plan${G.length>1?"s":""} to “${d.name}”. Open them from My zoo plans above.`;zMsg(TS.msg);tOut()}
+$("thm").addEventListener("click",e=>{const t=e.target.closest("button,input");if(!t)return;const d=t.dataset;TS.msg="";
+ if(d.tpre!=null){const p=TPRE[+d.tpre];TS.b=p[2].slice();TS.c=p[3].slice();TS.x=[]}
+ else if(d.tb){TS.b=TS.b.includes(d.tb)?TS.b.filter(k=>k!==d.tb):TS.b.concat(d.tb)}
+ else if(d.tc){TS.c=TS.c.includes(d.tc)?TS.c.filter(k=>k!==d.tc):TS.c.concat(d.tc)}
+ else if(d.tty){TS.ty=TS.ty.includes(d.tty)?TS.ty.replace(d.tty,""):TS.ty+d.tty}
+ else if(d.tx){TS.x=TS.x.includes(d.tx)?TS.x.filter(n=>n!==d.tx):TS.x.concat(d.tx)}
+ else if(d.topen!=null){const g=tPlan().G[+d.topen];if(g)tOpen(g.ns,g.name);return}
+ else if(d.tsp){tOpen([d.tsp],autoName({mode:"zoo",sel:{[d.tsp]:1}}));return}
+ else if(t.id==="tsave"){tStore(true);return}
+ else if(t.id==="tadd"){tStore(false);return}
+ else if(t.id==="tclear"){TS.b=[];TS.c=[];TS.x=[];TS.core=0}
+ else return;tSave();tOut()});
+$("thm").addEventListener("change",e=>{const t=e.target;if(t.id==="tcore")TS.core=t.checked?1:0;else if(t.id==="tmixon")TS.mix=t.checked?1:0;else if(t.dataset.dlx){setTimeout(tOut,0);return}else return;tSave();tOut()});
+window.tOut=tOut;
+</script>
+<script>
 // v19: section navigation. Rebuilt whenever the results re-render or the mode changes; highlights the section in view.
 (function(){const nav=document.getElementById("snav"),inn=document.getElementById("snavin");let items=[],cur=-1,raf=0,lock=-1;
 function lab(h){let t="";h.childNodes.forEach(n=>{if(n.nodeType===3)t+=n.textContent;else if(!(n.classList&&(n.classList.contains("note")||n.classList.contains("zquick")||n.classList.contains("zsum"))))t+=n.textContent});
  t=t.replace(/[▸▾]/g,"").replace(/\s+/g," ").trim();return t.split(" · ")[0]}
-function build(){const m=["zoo","res","paths"].find(id=>!document.getElementById(id).hidden)||"zoo",hs=[document.querySelector("#zbar>h2"),...document.querySelectorAll("#"+m+" .card>h2")].filter(Boolean);
+function build(){const m=["zoo","res","paths","thm"].find(id=>!document.getElementById(id).hidden)||"zoo",hs=[document.querySelector("#zbar>h2"),...document.querySelectorAll("#"+m+" .card>h2")].filter(Boolean);
  const used={};items=hs.map(h=>{const c=h.parentElement,t=lab(h);if(c.id!=="zbar"&&(!c.id||c.id.startsWith("sec-"))){let id="sec-"+m+"-"+(t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"card");while(used[id])id+="-2";used[id]=1;c.id=id}return{c,t}}).filter(x=>x.t);
  const E=v=>v.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[ch]);
  inn.innerHTML=items.map((x,i)=>{const sp=x.t.indexOf(" "),ic=sp>0&&/[^\x00-\x7F]/.test(x.t.slice(0,sp))?x.t.slice(0,sp):x.t[0],nm=sp>0&&ic!==x.t[0]?x.t.slice(sp+1):x.t;return `<a href="#${x.c.id}" data-i="${i}" data-t="${E(nm)}" title="${E(nm)}" aria-label="${E(nm)}">${E(ic)}</a>`}).join("");
@@ -3076,28 +3344,28 @@ inn.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.pr
 addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(spy)},{passive:true});
 addEventListener("resize",()=>{document.documentElement.style.setProperty("--navh",nav.offsetHeight+"px");spy()});
 let t=0;const later=()=>{clearTimeout(t);t=setTimeout(build,60)};
-const mo=new MutationObserver(later);["out","rout"].forEach(id=>{const el=document.getElementById(id);if(el)mo.observe(el,{childList:true})});
+const mo=new MutationObserver(later);["out","rout","tout"].forEach(id=>{const el=document.getElementById(id);if(el)mo.observe(el,{childList:true})});
 document.getElementById("modes").addEventListener("click",later);build()})();
 </script>
 <script>
 // v21: fold any result or tool card by tapping its heading (remembered in this browser); summary lines jump to their card; "/" focuses the search box, Esc clears it.
 (function(){const K="pz2fold",DEF={"zoo-data-editor":1,"zoo-cohabitation-overrides":1,"res-ecosystem-guide":1};let F={};try{F=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){}
 const key=(c,h)=>{let t="";h.childNodes.forEach(n=>{if(n.nodeType===3)t+=n.textContent;else if(!(n.classList&&(n.classList.contains("note")||n.classList.contains("fbtn"))))t+=n.textContent});
- return (c.closest("#res")?"res-":"zoo-")+t.split(" · ")[0].toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")};
+ return (c.closest("#res")?"res-":c.closest("#thm")?"thm-":"zoo-")+t.split(" · ")[0].toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")};
 const isF=k=>k in F?!!F[k]:!!DEF[k];
 function set(c,on,save){c.classList.toggle("fold",on);const b=c.querySelector(":scope>h2>.fbtn");if(b){b.setAttribute("aria-expanded",!on);b.setAttribute("aria-label",(on?"Show ":"Hide ")+(c.dataset.fn||"section"))}
  if(save){F[c.dataset.fk]=on?1:0;try{localStorage.setItem(K,JSON.stringify(F))}catch(e){}}}
-function dress(){document.querySelectorAll("#out>.card>h2,#rout>.card>h2,.extras>.card>h2").forEach(h=>{const c=h.parentElement;
+function dress(){document.querySelectorAll("#out>.card>h2,#rout>.card>h2,#tout>.card>h2,.extras>.card>h2").forEach(h=>{const c=h.parentElement;
  if(!h.querySelector(":scope>.fbtn")){const b=document.createElement("button");b.type="button";b.className="fbtn";h.appendChild(b);h.classList.add("fh")}
- c.dataset.fk=key(c,h);c.dataset.fn=c.dataset.fk.replace(/^(zoo|res)-/,"").replace(/-/g," ");set(c,isF(c.dataset.fk),false)})}
+ c.dataset.fk=key(c,h);c.dataset.fn=c.dataset.fk.replace(/^(zoo|res|thm)-/,"").replace(/-/g," ");set(c,isF(c.dataset.fk),false)})}
 document.addEventListener("click",e=>{const h=e.target.closest(".fh");if(h&&(e.target.closest(".fbtn")||!e.target.closest("button,a,input,select,label,textarea"))){const c=h.parentElement;set(c,!c.classList.contains("fold"),true);return}
  const g=e.target.closest("[data-go]");if(g){const c=document.querySelector(`.card[data-fk="zoo-${g.dataset.go}"]`);if(!c)return;set(c,false,true);const n=document.getElementById("snav");
   scrollTo({top:Math.max(0,scrollY+c.getBoundingClientRect().top-(n?n.offsetHeight:0)-10),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}},false);
 // a jump from the section bar opens a folded card first
 document.getElementById("snavin").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;const c=document.getElementById(a.getAttribute("href").slice(1));if(c&&c.classList.contains("fold"))set(c,false,true)},true);
-const mo=new MutationObserver(dress);["out","rout"].forEach(id=>{const el=document.getElementById(id);if(el)mo.observe(el,{childList:true})});dress();
+const mo=new MutationObserver(dress);["out","rout","tout"].forEach(id=>{const el=document.getElementById(id);if(el)mo.observe(el,{childList:true})});dress();
 addEventListener("keydown",e=>{const t=e.target,typing=t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
- if(e.key==="/"&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&document.getElementById("paths").hidden){const q=document.getElementById(document.getElementById("zoo").hidden?"rq":"q");if(q){e.preventDefault();q.focus();q.select()}}
+ if(e.key==="/"&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&document.getElementById("paths").hidden&&document.getElementById("thm").hidden){const q=document.getElementById(document.getElementById("zoo").hidden?"rq":"q");if(q){e.preventDefault();q.focus();q.select()}}
  else if(e.key==="Escape"&&t&&(t.id==="q"||t.id==="rq")&&t.value){t.value="";t.dispatchEvent(new Event("input",{bubbles:true}))}})})();
 </script>
 <script>
@@ -3212,7 +3480,7 @@ function report(sp){
  <div class="pzf"><label class="zlab" for="rpv">Game version (optional)</label><input type="text" id="rpv" maxlength="20" placeholder="e.g. 1.0.13"></div>
  <div class="zrow" style="margin-top:10px">${FEEDBACK.url?`<button type="button" class="zprimary" id="rpsend">Send report</button>`:""}<button type="button" id="rpcopy"${FEEDBACK.url?"":` class="zprimary"`}>Copy report</button></div>
  <p class="note" id="rpmsg" style="margin-top:6px">${FEEDBACK.url?(FEEDBACK.kind==="github"?"Send opens a pre-filled GitHub issue (needs a GitHub account).":"Send opens the feedback form, already filled in."):"Copy the report and post it where you found this planner."} A screenshot of the in-game page helps most.</p>`);
- const text=()=>{const s=$("rpsp").value,f=$("rpf").value,v=$("rpv").value.trim();return{s,f,t:$("rpt").value.trim(),body:`Species: ${s||"(none)"}\nWhat is wrong: ${f}\nGame version: ${v||"(not given)"}\nPlanner version: v39\n\nWhat the game shows:\n${$("rpt").value.trim()}`}};
+ const text=()=>{const s=$("rpsp").value,f=$("rpf").value,v=$("rpv").value.trim();return{s,f,t:$("rpt").value.trim(),body:`Species: ${s||"(none)"}\nWhat is wrong: ${f}\nGame version: ${v||"(not given)"}\nPlanner version: v40\n\nWhat the game shows:\n${$("rpt").value.trim()}`}};
  $("rpcopy").onclick=e=>{const r=text();if(!r.t){$("rpt").focus();$("rpmsg").textContent="Describe what the game shows first.";return}copy(r.body,e.target)};
  if($("rpsend"))$("rpsend").onclick=()=>{const r=text();if(!r.t){$("rpt").focus();$("rpmsg").textContent="Describe what the game shows first.";return}
   const E=encodeURIComponent,u=FEEDBACK.kind==="github"?FEEDBACK.url.replace(/\/$/,"")+"/issues/new?title="+E(`Wrong data: ${r.s||r.f}`)+"&body="+E(r.body):FEEDBACK.url.replace("{species}",E(r.s)).replace("{field}",E(r.f)).replace("{text}",E(r.body));
