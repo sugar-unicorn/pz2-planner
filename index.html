@@ -534,6 +534,8 @@ body.tmode .zeditrow,body.tmode #zquick,body.tmode #zsum{display:none!important}
 <div class="chips tz-chips" id="tty"></div>
 <label class="dlxck"><input type="checkbox" id="tcore"> Only species that live nowhere else <span class="note">(every biome and region in your theme)</span></label>
 <label class="dlxck"><input type="checkbox" id="tmixon"> Mix species where it’s safe</label>
+<div class="zlab" style="margin:4px 0 0">Group sizes</div>
+<div class="chips tz-chips" id="tgs"></div>
 <label class="dlxck"><input type="checkbox" id="tdlx" data-dlx="1"> Hide Deluxe Upgrade Pack animals</label>
 <div class="chips"><button type="button" class="reset" id="tclear">↺ Clear theme</button></div>
 </div>
@@ -3234,7 +3236,7 @@ const TLAND=["af","as","eu","na","sa","au","ar"],TSEA=["ao","io","po","xo","so"]
 const ZB={};ZBIO.split("\n").forEach(l=>{const[n,b,c]=l.split("|");ZB[n]={b:b.split(""),c:c.split(",")}});
 const TPRE=[["🌴","Tropical",["T"],[]],["🌎","South America",[],["sa"]],["🦁","African savannah",["G"],["af"]],["🐅","Asian rainforest",["T"],["as"]],["🌍","Africa",[],["af"]],["🌏","Asia",[],["as"]],["🏰","Europe",[],["eu"]],["🦅","North America",[],["na"]],["🦘","Australasia",[],["au"]],["❄️","Cold north",["A","U"],[]],["🏜️","Desert",["D"],[]],["🪷","Wetlands & rivers",["W","L"],[]],["🪸","Coral reef",["R"],[]],["🌊","Ocean",["O"],[]]];
 const TTY={H:"Habitats",A:"Aviaries",Q:"Aquariums",X:"Exhibits"};
-let TS={b:["T"],c:[],core:0,ty:"HAQX",mix:1,x:[],msg:""};
+let TS={b:["T"],c:[],core:0,ty:"HAQX",mix:1,x:[],gs:"breed",msg:""};
 try{const s=JSON.parse(localStorage.getItem("pz2thm")||"null");if(s&&Array.isArray(s.b))TS=Object.assign(TS,s,{msg:""})}catch(e){}
 const tSave=()=>{try{const o=Object.assign({},TS);delete o.msg;localStorage.setItem("pz2thm",JSON.stringify(o))}catch(e){}};
 const tSame=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
@@ -3244,6 +3246,11 @@ function tFits(n,core){const z=ZB[n];if(!z||(!TS.b.length&&!TS.c.length))return 
  if(TS.b.length&&!(core?z.b.every(k=>TS.b.includes(k)):z.b.some(k=>TS.b.includes(k))))return false;
  if(TS.c.length&&!(core?z.c.every(k=>TS.c.includes(k)):z.c.some(k=>TS.c.includes(k))))return false;return true}
 const tSpecies=()=>DB.filter(a=>tFits(a.n,TS.core)&&owned(a.n)&&TS.ty.includes(a.t));
+// Suggested head count. "min": the game's smallest population. "breed" (default): a breeding group the game allows,
+// i.e. a pair for species kept in ones and twos, one male with up to four females where only one male may live in a mixed group,
+// otherwise a group of four; never below the game's minimum or above its maximum. Shoals stay at 1 shoal; exhibits at their minimum.
+function tCount(a){if(TS.gs==="min"||isShoal(a)||a.t==="X")return firstN(a);const g=xd(a).gc;
+ const base=a.g1<=3?2:g&&g[0]===1?1+Math.min(g[1],4):4;return Math.max(a.g0,Math.min(a.g1,base))}
 const tArea=a=>Math.max(a.L[0],0)+Math.max(a.W[0],0)+Math.max(a.D[0],0);
 // Groups species into shared enclosures: proven mixes first, then each species (largest first) joins the enclosure where
 // comboCheck() passes (Frontier neutral lists / social groups only, shared temperature, humidity, plant cover, terrain, salinity).
@@ -3257,7 +3264,7 @@ function tPlan(){const A=tSpecies().filter(a=>!TS.x.includes(a.n)),land=A.filter
  const G=[...tGroup(land,4),...tGroup(tank,6)];
  const bf=exh.filter(a=>BFLY.has(a.n));if(bf.length>1)G.push({ic:"🦋",mx:"Butterfly walkthrough",ns:bf.map(a=>a.n)});
  exh.filter(a=>!(bf.length>1&&BFLY.has(a.n))).forEach(a=>G.push({ns:[a.n]}));
- G.forEach(g=>{g.sel={};g.ns.forEach(n=>{const a=by(n);if(a)g.sel[n]=firstN(a)});g.s=encSum({mode:"zoo",shv:2,sel:g.sel});const c=g.ns.length>1&&!g.ns.every(n=>BFLY.has(n))?comboCheck(g.ns.map(by)):null;g.th=c?c.th:0;g.kind=g.mx==="Butterfly walkthrough"?"Walkthrough exhibit":autoName({mode:"zoo",sel:g.sel}).split(":")[0];
+ G.forEach(g=>{g.sel={};g.ns.forEach(n=>{const a=by(n);if(a)g.sel[n]=tCount(a)});g.s=encSum({mode:"zoo",shv:2,sel:g.sel});const c=g.ns.length>1&&!g.ns.every(n=>BFLY.has(n))?comboCheck(g.ns.map(by)):null;g.th=c?c.th:0;g.kind=g.mx==="Butterfly walkthrough"?"Walkthrough exhibit":autoName({mode:"zoo",sel:g.sel}).split(":")[0];
   const m=g.mx&&MIXES.find(x=>x[1]===g.mx);g.name=!g.mx?autoName({mode:"zoo",sel:g.sel}):m&&g.ns.length>m[3].length?g.mx+" +"+(g.ns.length-m[3].length):g.mx});
  return{A,G}}
 // The zoo's outdoor climate: the temperature band that suits the most habitat and aviary species
@@ -3275,7 +3282,7 @@ function tLeft(){const all=DB.filter(a=>ZB[a.n]&&owned(a.n));
  $("tbio").innerHTML=Object.keys(TB).map(k=>tChip(TS.b.includes(k),`data-tb="${k}"`,`${TB[k][1]} ${TB[k][0]} <small>${nB(k)}</small>`)).join("");
  $("treg").innerHTML=TLAND.concat(TSEA).map(k=>tChip(TS.c.includes(k),`data-tc="${k}"`,`${TCN[k]} <small>${nC(k)}</small>`)).join("");
  $("tty").innerHTML=Object.keys(TTY).map(k=>tChip(TS.ty.includes(k),`data-tty="${k}"`,`${IC[k]} ${TTY[k]}`)).join("");
- $("tcore").checked=!!TS.core;$("tmixon").checked=!!TS.mix}
+ $("tgs").innerHTML=[["breed","Breeding groups","A pair, or one male with up to four females, or a group of four, within the game’s limits"],["min","Smallest allowed","The game’s minimum population for each species"]].map(([k,l,t])=>tChip(TS.gs===k,`data-tgs="${k}"`,l,t)).join("");$("tcore").checked=!!TS.core;$("tmixon").checked=!!TS.mix}
 function tOut(){tLeft();const box=$("tout");
  if(!TS.b.length&&!TS.c.length){box.innerHTML=`<div class="card"><h2>🎨 Pick a theme</h2><div class="note">Choose a ready-made theme, or tick any biomes and regions on the left. A species joins the theme when the game lists it in one of your biomes <b>and</b> one of your regions.</div></div>`;return}
  const{A,G}=tPlan(),nm=tName(),cl=tClimate(A),excl=TS.x.filter(n=>tFits(n,TS.core)&&by(n)&&owned(n)&&TS.ty.includes(by(n).t));
@@ -3292,7 +3299,7 @@ function tOut(){tLeft();const box=$("tout");
  const kinds=[["H","Habitats & aviaries",g=>!g.ns.every(n=>by(n).t==="Q")&&!g.ns.every(n=>by(n).t==="X")],["Q","Aquariums",g=>g.ns.every(n=>by(n).t==="Q")],["X","Exhibits",g=>g.ns.every(n=>by(n).t==="X")]];
  h+=`<div class="card"><h2>🧩 Suggested enclosures <span class="note">${G.length}</span></h2><div class="note" style="margin-bottom:8px">${TS.mix?"Species share an enclosure only when every pair is on Frontier’s cohabitation lists or shares an in-game social group, and they share a temperature, humidity, plant cover and terrain range (tanks also a salinity). Proven mixes come first; up to 4 species per habitat and 6 per tank.":"One species per enclosure. Tick “Mix species where it’s safe” to share enclosures."} Open one to see its full plan, layout and barriers.</div>`;
  kinds.forEach(([k,t,f])=>{const L=G.map((g,i)=>[g,i]).filter(([g])=>f(g));if(!L.length)return;
-  h+=`<div class="mixh">${t}</div><div class="tz-gl">${L.map(([g,i])=>`<div class="tz-g"><div class="tz-gh"><span class="tz-gi" aria-hidden="true">${g.ic||g.s.icon}</span><div style="min-width:0;flex:1"><b>${esc(g.name)}</b><div class="note">${esc(g.kind)} · ${g.s.area?g.s.area.toLocaleString()+" m²":"–"} · ${g.s.temp}${g.th?` · ${g.th} Thriving link${g.th>1?"s":""}`:""}${g.mx&&g.mx!=="Butterfly walkthrough"?" · proven mix":""}</div></div><button type="button" data-topen="${i}">Open plan</button></div><div class="tz-gs">${g.ns.map(n=>`<span class="rc">${ri(n)} ${esc(n)} <span class="note">${esc(g.s.labels&&g.s.labels[n]||"")}</span></span>`).join("")}</div>${g.s.warn?`<div class="note" style="color:var(--bad)">⚠ ${esc(g.s.warn)}</div>`:""}</div>`).join("")}</div>`});
+  h+=`<div class="mixh">${t}</div><div class="tz-gl">${L.map(([g,i])=>`<div class="tz-g"><div class="tz-gh"><span class="tz-gi" aria-hidden="true">${g.ic||g.s.icon}</span><div style="min-width:0;flex:1"><b>${esc(g.name)}</b><div class="note">${esc(g.kind)} · ${g.s.area?g.s.area.toLocaleString()+" m²":"–"} · ${g.s.temp}${g.th?` · ${g.th} Thriving link${g.th>1?"s":""}`:""}${g.mx&&g.mx!=="Butterfly walkthrough"?" · proven mix":""}</div></div><button type="button" data-topen="${i}">Open plan</button></div><div class="tz-gs">${g.ns.map(n=>`<span class="rc">${ri(n)} ${esc(n)} <span class="note">${esc(g.s.labels&&g.s.labels[n]||"")}${(m=>m?" · "+esc(m):"")(mixOf(by(n),g.sel[n]))}</span></span>`).join("")}</div>${g.s.warn?`<div class="note" style="color:var(--bad)">⚠ ${esc(g.s.warn)}</div>`:""}</div>`).join("")}</div>`});
  h+=`</div>`;
  // roster
  h+=`<div class="card"><h2>📋 Theme species <span class="note">${A.length}</span></h2><div class="note" style="margin-bottom:6px">Bold tags match your theme. Press ✕ to leave a species out of the suggestions.</div>`;
@@ -3300,7 +3307,7 @@ function tOut(){tLeft();const box=$("tout");
   h+=`<div class="mixh">${IC[k]} ${TTY[k]} · ${L.length}</div>${L.map(a=>{const z=ZB[a.n];return `<div class="tz-r"><span class="ico" aria-hidden="true">${ico(a)}</span><div style="min-width:0;flex:1"><b>${esc(a.n)}</b>${xd(a).dlx?' <span class="note">Deluxe</span>':""}<div class="tz-tags">${z.b.map(b=>`<span class="${TS.b.includes(b)?"tz-m":""}">${TB[b][1]} ${TB[b][0]}</span>`).join("")}${z.c.map(c=>`<span class="${TS.c.includes(c)?"tz-m":""}">${TCN[c]}</span>`).join("")}${a.t0!==null?`<span>🌡️ ${a.t0}–${a.t1}°C</span>`:""}</div></div><button type="button" data-tsp="${esc(a.n)}" title="Plan ${esc(a.n)} on its own">Plan</button><button type="button" class="tz-x" data-tx="${esc(a.n)}" aria-label="Leave ${esc(a.n)} out">✕</button></div>`}).join("")}`});
  if(excl.length)h+=`<div class="mixh">Left out · ${excl.length}</div><div class="chips">${excl.map(n=>`<button type="button" class="chip" data-tx="${esc(n)}" title="Put back in the theme">↺ ${ri(n)} ${esc(n)}</button>`).join("")}</div>`;
  h+=`</div>`;box.innerHTML=h;try{applyUnits&&applyUnits()}catch(e){}}
-function tOpen(ns,name){sel={};ns.forEach(n=>{const a=by(n);if(a)sel[n]=firstN(a)});[LSTY,TTH,RIDE].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));query="";filt="All";$("q").value="";HOP=null;
+function tOpen(ns,name){sel={};ns.forEach(n=>{const a=by(n);if(a)sel[n]=tCount(a)});[LSTY,TTH,RIDE].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));query="";filt="All";$("q").value="";HOP=null;
  ZS.enc=null;ZS.snap=null;document.querySelector('[data-mode="zoo"]').click();renderList();analyze();$("zname").value=name;zRender();scrollTo({top:0,behavior:"auto"})}
 function tStore(asNew){const{G}=tPlan();if(!G.length)return;const nm=tName(),now=Date.now();let id,d;
  if(asNew||!zoo()){id=zid("zoo");d={kind:"zoo",name:nm+" zoo",created:now,updated:now,enclosures:[]}}else{id=ZS.cur;d=JSON.parse(JSON.stringify(zoo()));d.enclosures=d.enclosures||[];d.updated=now}
@@ -3312,6 +3319,7 @@ $("thm").addEventListener("click",e=>{const t=e.target.closest("button,input");i
  else if(d.tb){TS.b=TS.b.includes(d.tb)?TS.b.filter(k=>k!==d.tb):TS.b.concat(d.tb)}
  else if(d.tc){TS.c=TS.c.includes(d.tc)?TS.c.filter(k=>k!==d.tc):TS.c.concat(d.tc)}
  else if(d.tty){TS.ty=TS.ty.includes(d.tty)?TS.ty.replace(d.tty,""):TS.ty+d.tty}
+ else if(d.tgs){TS.gs=d.tgs}
  else if(d.tx){TS.x=TS.x.includes(d.tx)?TS.x.filter(n=>n!==d.tx):TS.x.concat(d.tx)}
  else if(d.topen!=null){const g=tPlan().G[+d.topen];if(g)tOpen(g.ns,g.name);return}
  else if(d.tsp){tOpen([d.tsp],autoName({mode:"zoo",sel:{[d.tsp]:1}}));return}
@@ -3480,7 +3488,7 @@ function report(sp){
  <div class="pzf"><label class="zlab" for="rpv">Game version (optional)</label><input type="text" id="rpv" maxlength="20" placeholder="e.g. 1.0.13"></div>
  <div class="zrow" style="margin-top:10px">${FEEDBACK.url?`<button type="button" class="zprimary" id="rpsend">Send report</button>`:""}<button type="button" id="rpcopy"${FEEDBACK.url?"":` class="zprimary"`}>Copy report</button></div>
  <p class="note" id="rpmsg" style="margin-top:6px">${FEEDBACK.url?(FEEDBACK.kind==="github"?"Send opens a pre-filled GitHub issue (needs a GitHub account).":"Send opens the feedback form, already filled in."):"Copy the report and post it where you found this planner."} A screenshot of the in-game page helps most.</p>`);
- const text=()=>{const s=$("rpsp").value,f=$("rpf").value,v=$("rpv").value.trim();return{s,f,t:$("rpt").value.trim(),body:`Species: ${s||"(none)"}\nWhat is wrong: ${f}\nGame version: ${v||"(not given)"}\nPlanner version: v40\n\nWhat the game shows:\n${$("rpt").value.trim()}`}};
+ const text=()=>{const s=$("rpsp").value,f=$("rpf").value,v=$("rpv").value.trim();return{s,f,t:$("rpt").value.trim(),body:`Species: ${s||"(none)"}\nWhat is wrong: ${f}\nGame version: ${v||"(not given)"}\nPlanner version: v41\n\nWhat the game shows:\n${$("rpt").value.trim()}`}};
  $("rpcopy").onclick=e=>{const r=text();if(!r.t){$("rpt").focus();$("rpmsg").textContent="Describe what the game shows first.";return}copy(r.body,e.target)};
  if($("rpsend"))$("rpsend").onclick=()=>{const r=text();if(!r.t){$("rpt").focus();$("rpmsg").textContent="Describe what the game shows first.";return}
   const E=encodeURIComponent,u=FEEDBACK.kind==="github"?FEEDBACK.url.replace(/\/$/,"")+"/issues/new?title="+E(`Wrong data: ${r.s||r.f}`)+"&body="+E(r.body):FEEDBACK.url.replace("{species}",E(r.s)).replace("{field}",E(r.f)).replace("{text}",E(r.body));
